@@ -1,0 +1,46 @@
+{
+  "as_of": "2026-12-29",
+  "capabilities": [
+    {
+      "id": "github-read",
+      "status": "verified",
+      "evidence": "repository trees, source and CI job metadata retrieved"
+    },
+    {
+      "id": "github-write",
+      "status": "verified",
+      "evidence": "central coordination files committed"
+    },
+    {
+      "id": "governance",
+      "status": "historical-ci-verified",
+      "gap": "branch enforcement and failure log inaccessible"
+    },
+    {
+      "id": "browser-qa",
+      "status": "historical-ci-verified",
+      "gap": "fresh game runtime not tested"
+    },
+    {
+      "id": "simulation",
+      "status": "source-inspected",
+      "gap": "cross-project portability unknown"
+    },
+    {
+      "id": "local-workstation",
+      "status": "unverified"
+    },
+    {
+      "id": "mcp-health",
+      "status": "unverified"
+    },
+    {
+      "id": "usage-routing",
+      "status": "unverified"
+    },
+    {
+      "id": "asset-pipeline",
+      "status": "unverified"
+    }
+  ]
+}
