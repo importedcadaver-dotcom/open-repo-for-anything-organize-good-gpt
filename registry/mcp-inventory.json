@@ -1,0 +1,39 @@
+{
+  "as_of": "2026-12-29",
+  "scope": "cloud tool discovery only; not local MCP installations",
+  "verified": [
+    {
+      "name": "GitHub",
+      "health": "read and write verified"
+    }
+  ],
+  "other_discovered": [
+    "Gmail",
+    "Data",
+    "Google Contacts",
+    "Google Calendar",
+    "Notion",
+    "Figma",
+    "Linear",
+    "Mobbin",
+    "Exa",
+    "Sider Scholar",
+    "Canva",
+    "Base44",
+    "Google Drive",
+    "Airtable",
+    "Opera Browser Connector",
+    "Replit",
+    "Context7",
+    "Pexafy",
+    "Writing Style",
+    "Finances",
+    "Plugin Creator",
+    "Composio",
+    "Automations",
+    "Plugin Management",
+    "ChatGPT Space"
+  ],
+  "other_health": "not tested",
+  "local_mcp": "unknown"
+}
