@@ -1,0 +1,8 @@
+// Node 18+; no dependencies. Local files only.
+import {readFileSync} from 'node:fs';
+function normalize(x){if(!x||typeof x.id!=="string"||!x.id.trim())throw Error("missing id");return {id:x.id,name:x.name??x.title??null,version:x.version??null,entrypoint:x.primary_entrypoint??x.entry??null,agent:x.agent_contribution??x.agent??null,platform:Array.isArray(x.platform)?x.platform:x.platform?[x.platform]:[],status:x.status??null,test_command:x.test_command??null}}
+function validateHandoff(x){const keys=["task","agent","scope","owned_paths","evidence","tests","gaps","next","status"];return keys.filter(k=>!Object.hasOwn(x,k)).concat(["owned_paths","evidence","tests","gaps"].filter(k=>!Array.isArray(x[k])),x.status==="blocked"&&(!x.gaps?.length||!x.next)?["blocked requires gap and next"]:[])}
+function validateQueue(s){const rows=s.split("\n").filter(l=>/^\|\s*P\d+-\d+\s*\|/.test(l)).map(l=>l.split("|").slice(1,-1).map(x=>x.trim()));const seen=new Set(),errors=[];for(const [id,task,status,acceptance] of rows){if(seen.has(id)||!task||!acceptance||!["Done","Open","Blocked","Partial"].includes(status))errors.push(id);seen.add(id)}if(!rows.length)errors.push("no tasks");return errors}
+export {normalize,validateHandoff,validateQueue};
+const [mode,path]=process.argv.slice(2);
+if(mode){try{const raw=readFileSync(path,'utf8');const result=mode==='passport'?normalize(JSON.parse(raw)):mode==='queue'?validateQueue(raw):mode==='handoff'?validateHandoff(JSON.parse(raw)):(()=>{throw Error('unknown mode')})();console.log(JSON.stringify(result,null,2));if(Array.isArray(result)&&result.length)process.exitCode=1;}catch(e){console.error(e.message);process.exitCode=1;}}
