@@ -1,0 +1,3 @@
+# Project passport v1 (compatibility view)
+Do not rewrite source game.json files. Normalize id; name = name ?? title; entrypoint = primary_entrypoint ?? entry; agent = agent_contribution ?? agent; platform = array or singleton array; version, status, test_command default to null when absent. Preserve source metadata separately. Optional evidence fields: source commit, build reference, test evidence, known gaps, next milestone. Missing evidence is unknown, never a pass.
+Two existing manifests normalized successfully in a JS smoke check; missing test command remained null. No migration performed.
