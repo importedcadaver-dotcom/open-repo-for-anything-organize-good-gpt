@@ -13,4 +13,4 @@ Provisional overhaul queue, not a replacement for local systems.
 | P1-07 | Investigate governance failure | Blocked | Failed step identified; raw log unavailable |
 | P1-08 | Verify usage-aware routing | Blocked | Current allowance evidence |
 | P1-09 | Review handoff standard | Partial | Format tested; independent receiver pending |
-| P1-10 | Operational utilities | Partial | Core smoke checks passed; CLI and Windows execution pending |
+| P1-10 | Operational utilities | Partial | 26 offline regression tests passed; live API and Windows execution pending |
